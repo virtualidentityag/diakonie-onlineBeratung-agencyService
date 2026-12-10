@@ -173,7 +173,7 @@ public class AgencyServiceTest {
   @Test
   public void getListOfAgencies_Should_ReturnRegistrationUrl_WhenAgencyHasRegistrationUrl()
       throws MissingConsultingTypeException {
-    var registrationUrl = "https://www.diakonie.de/registration/agency";
+    var registrationUrl = "https://diakonie.onlineberatung.net/registration/agency";
     var agency = Agency.builder()
         .id(AGENCY_ID)
         .name("Agency")

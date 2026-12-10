@@ -157,7 +157,7 @@ class AgencyAdminServiceTest {
     var agency = this.easyRandom.nextObject(Agency.class);
     clearDataProtection(agency);
     agency.setCounsellingRelations(null);
-    agency.setRegistrationUrl("https://www.diakonie.de/registration/agency");
+    agency.setRegistrationUrl("https://diakonie.onlineberatung.net/registration/agency");
     agency.setRegistrationUrlAddedBy("aadc0ecf-c048-4bfc-857d-8c9b2e425500");
     var addedDate = java.time.LocalDateTime.of(2026, 1, 2, 3, 4, 5);
     agency.setRegistrationUrlAddedDate(addedDate);
@@ -170,7 +170,8 @@ class AgencyAdminServiceTest {
 
     verify(agencyRepository).save(agencyArgumentCaptor.capture());
     var savedAgency = agencyArgumentCaptor.getValue();
-    assertEquals("https://www.diakonie.de/registration/agency", savedAgency.getRegistrationUrl());
+    assertEquals("https://diakonie.onlineberatung.net/registration/agency",
+        savedAgency.getRegistrationUrl());
     assertEquals("aadc0ecf-c048-4bfc-857d-8c9b2e425500", savedAgency.getRegistrationUrlAddedBy());
     assertEquals(addedDate, savedAgency.getRegistrationUrlAddedDate());
   }

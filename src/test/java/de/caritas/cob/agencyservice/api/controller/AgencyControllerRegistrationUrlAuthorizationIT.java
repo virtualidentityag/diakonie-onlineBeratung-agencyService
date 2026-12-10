@@ -34,7 +34,7 @@ public class AgencyControllerRegistrationUrlAuthorizationIT {
 
   private static final String REGISTRATION_URL_PATH = "/agencies/1/registration-url";
   private static final String BODY =
-      "{\"registrationUrl\":\"https://www.diakonie.de/registration/agency\","
+      "{\"registrationUrl\":\"https://diakonie.onlineberatung.net/registration/agency\","
           + "\"addedBy\":\"aadc0ecf-c048-4bfc-857d-8c9b2e425500\"}";
   // /agencies/** is not CSRF-whitelisted, so the names must match application-testing.properties
   private static final String CSRF_HEADER = "X-CSRF-TOKEN";

@@ -33,7 +33,7 @@ class AgencyServiceRegistrationUrlTest {
   private static final Long AGENCY_ID = 98L;
   private static final String CONSULTANT_ID = "aadc0ecf-c048-4bfc-857d-8c9b2e425500";
   private static final String VALID_REGISTRATION_URL =
-      "https://www.diakonie.de/registration/agency";
+      "https://diakonie.onlineberatung.net/registration/agency";
 
   @InjectMocks private AgencyService agencyService;
 
@@ -61,23 +61,26 @@ class AgencyServiceRegistrationUrlTest {
     when(agencyRepository.findById(AGENCY_ID)).thenReturn(Optional.of(new Agency()));
 
     agencyService.setRegistrationUrl(
-        AGENCY_ID, "https://beratung.diakonie.de/registration", CONSULTANT_ID);
+        AGENCY_ID, "https://www.diakonie.onlineberatung.net/registration", CONSULTANT_ID);
 
     assertThat(captureSavedAgency().getRegistrationUrl())
-        .isEqualTo("https://beratung.diakonie.de/registration");
+        .isEqualTo("https://www.diakonie.onlineberatung.net/registration");
   }
 
   @ParameterizedTest
   @ValueSource(
       strings = {
         "https://evil.example.com/registration",
-        "diakonie.de",
-        "http://diakonie.de",
-        "https://diakonie.de.something-bad.com",
-        "https://something-bad-diakonie.de",
-        "https://something-bad.com/diakonie.de",
-        "https://diakonie.de@something-bad.com",
-        "https://diakonie.de:@something-bad.com"
+        "diakonie.onlineberatung.net",
+        "http://diakonie.onlineberatung.net",
+        "https://diakonie.onlineberatung.net.something-bad.com",
+        "https://something-bad-diakonie.onlineberatung.net",
+        "https://something-bad.com/diakonie.onlineberatung.net",
+        "https://diakonie.onlineberatung.net@something-bad.com",
+        "https://diakonie.onlineberatung.net:@something-bad.com",
+        "https://www.diakonie.de",
+        "https://onlineberatung.net",
+        "https://caritas.onlineberatung.net"
       })
   void setRegistrationUrl_Should_throwBadRequest_When_urlIsNotAllowed(String url) {
     assertThrows(

@@ -72,7 +72,7 @@ public class AgencyService {
   private boolean multitenancyWithSingleDomain;
 
   /** the registration redirect URL must point at this domain or a subdomain of it. */
-  private static final String ALLOWED_REGISTRATION_DOMAIN = "diakonie.de";
+  private static final String ALLOWED_REGISTRATION_DOMAIN = "diakonie.onlineberatung.net";
 
   /**
    * Returns a list of {@link AgencyResponseDTO} which match the provided agencyIds.
@@ -410,8 +410,10 @@ public class AgencyService {
   /**
    * Accepts only an absolute {@code https} URL without user-info whose host is exactly
    * {@value #ALLOWED_REGISTRATION_DOMAIN} or a subdomain of it. This rejects look-alike bypasses
-   * such as {@code https://diakonie.de.evil.com}, {@code https://evil-diakonie.de}, {@code
-   * https://evil.com/diakonie.de} and {@code https://diakonie.de@evil.com}.
+   * such as {@code https://diakonie.onlineberatung.net.evil.com}, {@code
+   * https://evil-diakonie.onlineberatung.net}, {@code https://caritas.onlineberatung.net}, {@code
+   * https://evil.com/diakonie.onlineberatung.net} and {@code
+   * https://diakonie.onlineberatung.net@evil.com}.
    */
   private void validateRegistrationUrl(String registrationUrl) {
     if (!isValidRegistrationUrl(registrationUrl)) {
