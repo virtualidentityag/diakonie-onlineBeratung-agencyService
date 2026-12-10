@@ -14,6 +14,7 @@ import de.caritas.cob.agencyservice.api.exception.httpresponses.NotFoundExceptio
 import de.caritas.cob.agencyservice.api.manager.consultingtype.ConsultingTypeManager;
 import de.caritas.cob.agencyservice.api.repository.agency.Agency;
 import de.caritas.cob.agencyservice.api.repository.agency.AgencyRepository;
+import java.util.Locale;
 import java.util.Optional;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -65,6 +66,23 @@ class AgencyServiceRegistrationUrlTest {
 
     assertThat(captureSavedAgency().getRegistrationUrl())
         .isEqualTo("https://www.diakonie.onlineberatung.net/registration");
+  }
+
+  @Test
+  void setRegistrationUrl_Should_persist_When_uppercaseHostAndTurkishDefaultLocale() {
+    when(agencyRepository.findById(AGENCY_ID)).thenReturn(Optional.of(new Agency()));
+    var defaultLocale = Locale.getDefault();
+    try {
+      // the Turkish locale lowercases "I" to a dotless "ı"
+      Locale.setDefault(new Locale("tr", "TR"));
+      agencyService.setRegistrationUrl(
+          AGENCY_ID, "HTTPS://WWW.DIAKONIE.ONLINEBERATUNG.NET/x", CONSULTANT_ID);
+    } finally {
+      Locale.setDefault(defaultLocale);
+    }
+
+    assertThat(captureSavedAgency().getRegistrationUrl())
+        .isEqualTo("HTTPS://WWW.DIAKONIE.ONLINEBERATUNG.NET/x");
   }
 
   @ParameterizedTest

@@ -27,6 +27,7 @@ import java.time.LocalDateTime;
 import java.time.ZoneOffset;
 import java.util.Collections;
 import java.util.List;
+import java.util.Locale;
 import java.util.Optional;
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
@@ -436,7 +437,8 @@ public class AgencyService {
     if (host == null) {
       return false;
     }
-    host = host.toLowerCase();
+    // Locale.ROOT: e.g. a Turkish default locale would turn "I" into a dotless "ı"
+    host = host.toLowerCase(Locale.ROOT);
     return host.equals(ALLOWED_REGISTRATION_DOMAIN)
         || host.endsWith("." + ALLOWED_REGISTRATION_DOMAIN);
   }
